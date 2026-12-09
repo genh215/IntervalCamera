@@ -28,7 +28,7 @@ if (-not $SkipBuild) {
     if ($LASTEXITCODE -ne 0) { throw "cargo build --release failed" }
 }
 
-$ExePath = Join-Path $Root "target\release\interval-camera.exe"
+$ExePath = Join-Path $Root "target\release\intervalcamera.exe"
 if (-not (Test-Path $ExePath)) {
     throw "リリースバイナリが見つかりません: $ExePath"
 }
@@ -57,7 +57,7 @@ if (-not (Test-Path $ReleaseDir)) {
     New-Item -ItemType Directory -Path $ReleaseDir | Out-Null
 }
 
-$StagingName = "interval-camera-v$Version-windows-x86_64"
+$StagingName = "intervalcamera-v$Version-windows-x86_64"
 $StageDir = Join-Path $ReleaseDir $StagingName
 $ZipPath = Join-Path $ReleaseDir "$StagingName.zip"
 
@@ -65,7 +65,7 @@ if (Test-Path $StageDir) { Remove-Item -Recurse -Force $StageDir }
 if (Test-Path $ZipPath) { Remove-Item -Force $ZipPath }
 
 New-Item -ItemType Directory -Path $StageDir | Out-Null
-Copy-Item $ExePath -Destination (Join-Path $StageDir "interval-camera.exe")
+Copy-Item $ExePath -Destination (Join-Path $StageDir "intervalcamera.exe")
 Copy-Item (Join-Path $Root "README.md") -Destination (Join-Path $StageDir "README.md")
 
 Compress-Archive -Path (Join-Path $StageDir "*") -DestinationPath $ZipPath -CompressionLevel Optimal

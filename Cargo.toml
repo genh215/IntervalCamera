@@ -1,5 +1,5 @@
 [package]
-name = "interval-camera"
+name = "intervalcamera"
 version = "0.1.0"
 edition = "2021"
 description = "Windows USB camera interval shooting desktop application with wall-clock synchronization"
