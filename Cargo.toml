@@ -1,0 +1,31 @@
+[package]
+name = "interval-camera"
+version = "0.1.0"
+edition = "2021"
+description = "Windows USB camera interval shooting desktop application with wall-clock synchronization"
+license = "MIT"
+
+[dependencies]
+eframe = "0.31"
+nokhwa = { version = "0.10.11", features = ["input-msmf"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+chrono = "0.4"
+crossbeam-channel = "0.5"
+rfd = "0.15"
+directories = "6.0"
+log = "0.4"
+env_logger = "0.11"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_Media_MediaFoundation",
+    "Win32_Media_DirectShow",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
