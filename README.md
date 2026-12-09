@@ -1,4 +1,4 @@
-# Interval-Camera
+# IntervalCamera
 
 Windows 10 / 11 (x86_64) 向けの軽量 USB カメラ インターバル撮影デスクトップアプリケーション（Rust / egui 製）です。
 USB Web カメラを使用し、システム時計に同期したドリフトのない正確な時間間隔で静止画（JPEG）を連続撮影・保存できます。
